@@ -1,0 +1,8 @@
+COME PUBBLICARE (2 minuti, gratis)
+
+1. apri https://app.netlify.com/drop
+2. trascina questa cartella intera nella pagina
+3. Netlify ti dà un indirizzo tipo https://qualcosa.netlify.app — quello è il tuo sito
+
+Nel sito: frecce per scorrere, «Scarica» salva la foto, «Auto» accende/spegne lo scorrimento (5 secondi).
+Per aggiornare: rifai il pacchetto con `sito-foto-pp` e ritrascina la cartella.
