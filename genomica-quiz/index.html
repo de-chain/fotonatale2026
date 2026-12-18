@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quiz — Genomica e trascrittomica</title>
+<title>Quiz — Genomica e trascrittomica (risposte libere)</title>
 <style>
   :root{--green:#23523c;--green2:#cedfd5;--gold:#f1c359;--ink:#1d231f;--muted:#3d4942;--cream:#fbf9f4;--alt:#e8e4da;}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -11,125 +11,100 @@
   header{background:var(--green);color:#fff;padding:18px 16px}
   header h1{margin:0;font-size:1.15rem;letter-spacing:.4px}
   header p{margin:4px 0 0;font-size:.78rem;opacity:.85;text-transform:uppercase;letter-spacing:1px}
-  main{max-width:720px;margin:0 auto;padding:14px 14px 40px}
-  .q{background:#fff;border:1px solid #e2dfd6;border-left:5px solid var(--green);border-radius:10px;padding:14px 14px 10px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-  .q h2{font-size:1rem;margin:0 0 10px;font-weight:650}
+  main{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+  .intro{background:#eef4f0;border:1px solid var(--green2);border-radius:10px;padding:11px 13px;font-size:.9rem;margin:8px 0 4px}
+  .q{background:#fff;border:1px solid #e2dfd6;border-left:5px solid var(--green);border-radius:10px;padding:14px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .q h2{font-size:.99rem;margin:0 0 9px;font-weight:650}
   .q h2 span{display:inline-block;background:var(--green2);color:var(--green);border-radius:6px;padding:0 7px;margin-right:7px;font-size:.85rem}
-  label.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;border:1px solid #e6e3da;margin:6px 0;cursor:pointer;font-size:.96rem;background:#fff}
-  label.opt:active{background:var(--alt)}
-  label.opt input{margin-top:3px;accent-color:var(--green);flex:0 0 auto}
-  label.opt.sel{border-color:var(--green);background:#eef4f0}
-  label.opt.ok{border-color:#1c7c54;background:#e4f3ea}
-  label.opt.ko{border-color:#b3402f;background:#fbe9e6}
-  .exp{display:none;margin:8px 0 2px;font-size:.86rem;color:var(--muted);border-top:1px dashed #ddd;padding-top:7px}
-  .exp b{color:var(--green)}
+  textarea{width:100%;min-height:86px;border:1px solid #cfd6cf;border-radius:8px;padding:10px;font:inherit;font-size:.95rem;resize:vertical;background:#fff;color:var(--ink)}
+  textarea:focus{outline:2px solid var(--green);border-color:var(--green)}
+  .cont{font-size:.76rem;color:var(--muted);text-align:right;margin-top:3px}
   .bar{position:sticky;bottom:0;background:linear-gradient(to top,var(--cream) 65%,transparent);padding:12px 0 2px;text-align:center}
-  button.go{background:var(--green);color:#fff;border:0;border-radius:10px;padding:14px 22px;font-size:1.02rem;font-weight:650;width:100%;max-width:420px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-  button.go:disabled{opacity:.45}
-  button.go2{background:#fff;color:var(--green);border:2px solid var(--green);border-radius:10px;padding:11px 18px;font-size:.95rem;font-weight:600;margin-top:8px}
-  #esito{display:none;margin:18px 0 6px;border-radius:12px;padding:16px;text-align:center;border:2px solid var(--green);background:#fff}
-  #esito .num{font-size:2.6rem;font-weight:800;color:var(--green);line-height:1}
-  #esito .tot{font-size:1.1rem;color:var(--muted)}
-  #esito .msg{margin-top:8px;font-weight:650}
-  #esito .sub{font-size:.85rem;color:var(--muted);margin-top:4px}
+  button.go{background:var(--green);color:#fff;border:0;border-radius:10px;padding:14px 22px;font-size:1.02rem;font-weight:650;width:100%;max-width:460px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  button.go2{background:#fff;color:var(--green);border:2px solid var(--green);border-radius:10px;padding:11px 18px;font-size:.93rem;font-weight:600;margin:8px 4px 0}
+  .toast{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:20px;font-size:.85rem;opacity:0;transition:opacity .25s;pointer-events:none}
+  .toast.on{opacity:.95}
   footer{text-align:center;font-size:.75rem;color:var(--muted);padding:10px 0 24px}
 </style>
 </head>
 <body>
 <header>
   <h1>🧬 Genomica e trascrittomica</h1>
-  <p>Quiz 01 · procarioti ed eucarioti</p>
+  <p>Quiz 01 · risposte libere</p>
 </header>
 <main>
-  <p style="font-size:.9rem;color:#3d4942;margin:6px 2px 0">Scegli una risposta per ogni domanda, poi tocca <b>Calcola punteggio</b>. Una sola risposta è corretta.</p>
+  <div class="intro">
+    Rispondi con parole tue, <b>senza guardare il documento</b>.<br>
+    Quando hai finito: <b>Copia risposte</b> → incolla il testo su Telegram a <b>helix</b>.<br>
+    La correzione è di helix: <b>1 punto per domanda</b>, totale <b>10</b>.
+  </div>
   <div id="quiz"></div>
-  <div id="esito"></div>
   <div class="bar">
-    <button class="go" id="calc" disabled>Calcola punteggio</button>
-    <button class="go2" id="reset" style="display:none">Ricomincia</button>
+    <button class="go" id="copia">📋 Copia risposte</button><br>
+    <button class="go2" id="salva">💾 Salva .txt</button>
+    <button class="go2" id="reset">↺ Ricomincia</button>
   </div>
 </main>
+<div class="toast" id="toast">Risposte copiate ✓</div>
 <footer>dechain · quiz di studio</footer>
 <script>
 const Q = [
- {q:"Nella pipeline di assemblaggio di un genoma, cosa si fa nella fase di <i>genome annotation</i>?",
-  o:["Si allineano le reads contro un genoma di riferimento già noto","Si identificano geni che codificano per ORF, tRNA e rRNA e si dà una funzione alle regioni del genoma","Si eliminano le reads di bassa qualità (trimming, Q score)","Si frammenta il DNA e si legano gli adattatori"],a:1,
-  e:"<b>B</b> — L'annotazione è lo studio strutturale: identifica ORF, tRNA, rRNA e dà funzione alle parti del genoma."},
- {q:"Perché l'assemblaggio <i>de novo</i> con sole short reads è problematico?",
-  o:["Le short reads hanno troppi errori per essere allineate","Le sequenze ripetute possono risultare accorciate o far sembrare consecutive regioni lontane tra loro","Le short reads non permettono di fare QC","Si possono sequenziare solo genomi batterici"],a:1,
-  e:"<b>B</b> — Le ripetute con short reads accorciano la lunghezza effettiva del genoma o uniscono regioni lontane."},
- {q:"Quale tecnica dimostra che una regione del genoma viene effettivamente <i>tradotta</i> in proteina?",
-  o:["Sequenziamento dell'RNA (RNA-seq)","Microarray con sonde complementari","Ribosome profiling (Ribo-seq)","Ibridazione in liquido"],a:2,
-  e:"<b>C</b> — Il Ribo-seq identifica gli mRNA legati ai ribosomi (tradotti). L'RNA-seq dice solo cosa è trascritto, non se è tradotto."},
- {q:"Due geni presenti in specie diverse che derivano dallo stesso antenato si chiamano…",
-  o:["paraloghi","ortologhi","isologhi","sintenici"],a:1,
-  e:"<b>B</b> — Ortologhi → stessa origine, specie diverse; paraloghi → duplicazione dentro la stessa specie (es. SMN1, SMN2)."},
- {q:"Nel pangenoma, il <i>core genome</i> è…",
-  o:["la parte di genoma presente solo in alcuni individui","la parte di genoma condivisa da tutti gli individui della specie","l'insieme dei plasmidi di un batterio","il genoma dei soli organismi coltivabili in laboratorio"],a:1,
-  e:"<b>B</b> — Core genome = condiviso da tutti; genoma accessorio = variabile. Nei batteri è molto visibile per i plasmidi."},
- {q:"In metagenomica, qual è il limite principale del sequenziamento basato su rRNA (16S)?",
-  o:["Non permette di fare <i>functional metagenomics</i>, perché non si sequenzia l'intero genoma","Richiede molti primer diversi per ogni specie nota","Non si può usare su campioni ambientali","Richiede sempre la coltura dei microrganismi in laboratorio"],a:0,
-  e:"<b>A</b> — Con il 16S si sequenziano solo regioni specifiche: niente <i>functional metagenomics</i>."},
- {q:"Quale caratteristica distingue la piattaforma Illumina (SBS)?",
-  o:["Legge il DNA nativo attraversando un nanoporo, misurando la corrente ionica","Usa l'amplificazione a cerchio rotante (RCA) e le DNA Nanoballs","Usa la bridge PCR sulla flow cell e la <i>cyclic reversible termination</i> (sequencing by synthesis)","Legge la fluorescenza in tempo reale in pozzetti Zero-Mode Waveguide"],a:2,
-  e:"<b>C</b> — Illumina: libreria con adattatori → bridge PCR → cluster → <i>cyclic reversible termination</i>."},
- {q:"Che cos'è un <i>k-mer</i> nella lettura con Oxford Nanopore?",
-  o:["Il barcode dell'adattatore di un campione","Il breve tratto di basi consecutive che occupa il poro in un dato momento e determina l'ostruzione della corrente","Il numero di cicli di amplificazione","Il peptide che lega la proteina motore"],a:1,
-  e:"<b>B</b> — Il poro non legge una base isolata: l'ostruzione della corrente dipende dall'ingombro sterico di un breve tratto (k-mer)."},
- {q:"Rispetto a Illumina, perché DNBSEQ (DNA Nanoballs) accumula meno errori e ha quasi zero <i>index hopping</i>?",
-  o:["Perché la RCA copia sempre l'anello originale: un errore finisce in una copia su centinaia e non si propaga","Perché non usa adattatori","Perché sequenzia solo DNA nativo a singolo filamento","Perché non usa una DNA polimerasi"],a:0,
-  e:"<b>A</b> — RCA su singolo anello (phi29) → l'errore non si amplifica; niente PCR in fase solida → niente index hopping."},
- {q:"Nella qRT-PCR, cosa rappresenta il <i>Ct</i> (ciclo soglia)?",
-  o:["Il numero di cicli totale dell'esperimento","La temperatura di melting dell'amplicone","Il ciclo in cui la fluorescenza supera la soglia: è inversamente proporzionale alla quantità iniziale di stampo","La concentrazione del fluoroforo dopo il plateau"],a:2,
-  e:"<b>C</b> — La misura si fa in fase esponenziale: più stampo c'è, prima la curva supera la soglia."}
+ "Descrivi le fasi della pipeline di assemblaggio di un genoma (dai dati grezzi all'annotazione).",
+ "Perché l'assemblaggio <i>de novo</i> con sole <i>short read</i> è problematico? Che strategia si usa?",
+ "Nell'annotazione del genoma: che differenza c'è tra approccio bioinformatico e sperimentale? Cosa dimostra il Ribo-seq che l'RNA-seq non dimostra?",
+ "Definisci <b>sintenia</b>, <b>geni ortologhi</b> e <b>geni paraloghi</b> (con un esempio).",
+ "Che cos'è il pangenoma? Distingui core genome e genoma accessorio e spiega perché nei batteri è più visibile.",
+ "Metagenomica: differenza fra sequenziamento shotgun e basato su rRNA 16S. Indica il limite principale di ciascuno.",
+ "Confronta short read e long read: nomina una piattaforma per ciascuna e un caso in cui conviene l'una o l'altra.",
+ "Oxford Nanopore: cosa misura il nanoporo e perché la lettura dipende da un <i>k-mer</i> invece che da una singola base?",
+ "miRNA e siRNA: due differenze di biogenesi/riconoscimento del bersaglio e il meccanismo d'azione.",
+ "qRT-PCR: cos'è il Ct e come si calcola il <i>fold change</i> con il metodo ΔΔCt? (scivi la formula e cosa rappresenta ogni passaggio)"
 ];
-const L=["A","B","C","D"];
-const risp = new Array(Q.length).fill(null);
-const quiz = document.getElementById("quiz");
-Q.forEach((item,i)=>{
+const quiz=document.getElementById("quiz");
+Q.forEach((q,i)=>{
   const d=document.createElement("div");
   d.className="q";
-  d.innerHTML='<h2><span>'+(i+1)+'</span>'+item.q+'</h2>'+
-    item.o.map((t,j)=>'<label class="opt" data-i="'+i+'" data-j="'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"><span><b>'+L[j]+'.</b> '+t+'</span></label>').join("")+
-    '<div class="exp" id="exp'+i+'"></div>';
+  d.innerHTML='<h2><span>'+(i+1)+'</span>'+q+'</h2>'+
+    '<textarea id="a'+i+'" placeholder="Scrivi qui la risposta…" spellcheck="true"></textarea>'+
+    '<div class="cont" id="c'+i+'">0 caratteri</div>';
   quiz.appendChild(d);
+  const ta=d.querySelector("textarea"), c=d.querySelector("#c"+i);
+  ta.addEventListener("input",()=>c.textContent=ta.value.length+" caratteri");
 });
-quiz.addEventListener("change",e=>{
-  if(e.target.type!=="radio") return;
-  const i=+e.target.value, box=e.target.closest("label").dataset.i;
-  risp[+box]=i;
-  document.querySelectorAll('label.opt[data-i="'+box+'"]').forEach(l=>l.classList.toggle("sel",+l.dataset.j===i));
-  document.getElementById("calc").disabled = risp.includes(null);
-});
-document.getElementById("calc").onclick=()=>{
-  let pt=0;
-  Q.forEach((item,i)=>{
-    const giusta=item.a, data=risp[i];
-    if(data===giusta) pt++;
-    document.querySelectorAll('label.opt[data-i="'+i+'"]').forEach(l=>{
-      const j=+l.dataset.j;
-      l.classList.remove("sel");
-      if(j===giusta) l.classList.add("ok");
-      else if(j===data) l.classList.add("ko");
-      l.querySelector("input").disabled=true;
-    });
-    const ex=document.getElementById("exp"+i);
-    ex.style.display="block";
-    ex.innerHTML=item.e+(data===giusta?' <b style="color:#1c7c54">✔ giusta</b>':' <b style="color:#b3402f">✘ sbagliata</b>');
+function testo(){
+  let out="QUIZ 01 — Genomica e trascrittomica (risposte libere)\n\n";
+  Q.forEach((q,i)=>{
+    const t=q.replace(/<[^>]+>/g,"");
+    const a=document.getElementById("a"+i).value.trim();
+    out+=(i+1)+". "+t+"\n"+(a?a:"(nessuna risposta)")+"\n\n";
   });
-  const box=document.getElementById("esito");
-  let msg,sub;
-  if(pt===10){msg="🏆 Pronto all'esame!";sub="Punteggio pieno: 10 su 10.";}
-  else if(pt>=8){msg="🟢 Ci sei quasi";sub="Ripassa solo i punti sbagliati e riprova.";}
-  else if(pt>=6){msg="🟡 Da consolidare";sub="Rileggi il documento sulle domande sbagliate.";}
-  else {msg="🔴 Da ripassare";sub="Rileggi TRASCRITTOMICA.pdf e rifai il quiz.";}
-  box.style.display="block";
-  box.innerHTML='<div class="num">'+pt+'<span class="tot"> / 10</span></div><div class="msg">'+msg+'</div><div class="sub">'+sub+'</div>';
-  document.getElementById("calc").style.display="none";
-  document.getElementById("reset").style.display="inline-block";
-  box.scrollIntoView({behavior:"smooth",block:"center"});
+  return out;
+}
+function toast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg; t.classList.add("on");
+  setTimeout(()=>t.classList.remove("on"),1800);
+}
+document.getElementById("copia").onclick=async()=>{
+  const txt=testo();
+  try{ await navigator.clipboard.writeText(txt); toast("Risposte copiate ✓"); }
+  catch(e){
+    const a=document.createElement("textarea"); a.value=txt; document.body.appendChild(a); a.select();
+    try{ document.execCommand("copy"); toast("Risposte copiate ✓"); }catch(_){ toast("Copia non riuscita: usa Salva .txt"); }
+    a.remove();
+  }
 };
-document.getElementById("reset").onclick=()=>location.reload();
+document.getElementById("salva").onclick=()=>{
+  const blob=new Blob([testo()],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="risposte-quiz-01.txt"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast("File scaricato ✓");
+};
+document.getElementById("reset").onclick=()=>{
+  if(confirm("Cancellare tutte le risposte?")) location.reload();
+};
 </script>
 </body>
 </html>
